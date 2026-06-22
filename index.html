@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Twin Traffic Intersection — Real-time V2X cybersecurity simulation with anomaly detection. Block Brain cyber-detection engine for smart city infrastructure.">
+  <title>Digital Twin Traffic Intersection | Block Brain Cyber-Detection</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- ===== Header ===== -->
+    <header class="app-header" id="app-header">
+      <div class="header-brand">
+        <div class="header-logo">BB</div>
+        <div>
+          <h1 class="header-title"><span>Digital Twin</span> Traffic Intersection</h1>
+          <p class="header-subtitle">Block Brain · V2X Cyber-Detection Engine</p>
+        </div>
+      </div>
+      <div class="header-status">
+        <div class="status-indicator">
+          <div class="status-dot" id="status-dot"></div>
+          <span id="status-text">SECURE — MONITORING</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Canvas Area ===== -->
+    <div class="canvas-container" id="canvas-container">
+      <canvas id="intersection-canvas"></canvas>
+      <div class="canvas-overlay">
+        <div class="overlay-badge">
+          <span class="badge-icon">📡</span>
+          <span>V2X Live</span>
+        </div>
+        <div class="overlay-badge">
+          <span class="badge-icon">🛡️</span>
+          <span>Detection Active</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Dashboard Panel ===== -->
+    <aside class="dashboard-panel" id="dashboard-panel">
+      
+      <!-- Live Metrics -->
+      <section class="panel-section" id="section-metrics">
+        <div class="section-header">
+          <span class="section-title">Live Metrics</span>
+          <span class="section-badge">REAL-TIME</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Messages</div>
+            <div class="metric-value accent" id="metric-total-messages">0</div>
+            <div class="metric-sub">total processed</div>
+          </div>
+          <div class="metric-card info">
+            <div class="metric-label">Throughput</div>
+            <div class="metric-value" id="metric-mps">0</div>
+            <div class="metric-sub">msg/sec</div>
+          </div>
+          <div class="metric-card danger">
+            <div class="metric-label">Active Threats</div>
+            <div class="metric-value accent" id="metric-threats">0</div>
+            <div class="metric-sub">attack vectors</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Vehicles</div>
+            <div class="metric-value" id="metric-vehicles">0</div>
+            <div class="metric-sub">in simulation</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detection Accuracy -->
+      <section class="panel-section" id="section-accuracy">
+        <div class="section-header">
+          <span class="section-title">Detection Accuracy</span>
+          <span class="section-badge">MULTI-SOURCE</span>
+        </div>
+        <div class="accuracy-container">
+          <div class="accuracy-ring">
+            <svg width="90" height="90" viewBox="0 0 90 90">
+              <circle class="ring-bg" cx="45" cy="45" r="38" />
+              <circle class="ring-fill" id="accuracy-ring-fill" cx="45" cy="45" r="38" 
+                      stroke-dasharray="238.76" stroke-dashoffset="238.76" />
+            </svg>
+            <div class="ring-text">
+              <span class="ring-value" id="accuracy-value">—%</span>
+              <span class="ring-label">Accuracy</span>
+            </div>
+          </div>
+          <div class="accuracy-stats">
+            <div class="accuracy-stat">
+              <span class="accuracy-stat-label">True Positives</span>
+              <span class="accuracy-stat-value tp" id="stat-tp">0</span>
+            </div>
+            <div class="accuracy-stat">
+              <span class="accuracy-stat-label">False Positives</span>
+              <span class="accuracy-stat-value fp" id="stat-fp">0</span>
+            </div>
+            <div class="accuracy-stat">
+              <span class="accuracy-stat-label">False Negatives</span>
+              <span class="accuracy-stat-value fn" id="stat-fn">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Threat Classification -->
+      <section class="panel-section" id="section-threats">
+        <div class="section-header">
+          <span class="section-title">Threat Classification</span>
+          <span class="section-badge">BY TYPE</span>
+        </div>
+        <div class="attack-bars">
+          <div class="attack-bar">
+            <span class="attack-bar-label">🔁 Replay</span>
+            <div class="attack-bar-track">
+              <div class="attack-bar-fill replay" id="bar-replay" style="width: 0%"></div>
+            </div>
+            <span class="attack-bar-count" id="count-replay">0</span>
+          </div>
+          <div class="attack-bar">
+            <span class="attack-bar-label">👻 Spoof</span>
+            <div class="attack-bar-track">
+              <div class="attack-bar-fill spoofing" id="bar-spoofing" style="width: 0%"></div>
+            </div>
+            <span class="attack-bar-count" id="count-spoofing">0</span>
+          </div>
+          <div class="attack-bar">
+            <span class="attack-bar-label">💥 DoS</span>
+            <div class="attack-bar-track">
+              <div class="attack-bar-fill dos" id="bar-dos" style="width: 0%"></div>
+            </div>
+            <span class="attack-bar-count" id="count-dos">0</span>
+          </div>
+          <div class="attack-bar">
+            <span class="attack-bar-label">✏️ Tamper</span>
+            <div class="attack-bar-track">
+              <div class="attack-bar-fill tamper" id="bar-tamper" style="width: 0%"></div>
+            </div>
+            <span class="attack-bar-count" id="count-tamper">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Log -->
+      <section class="panel-section log-container" id="section-log">
+        <div class="section-header" style="padding: 0 0 var(--space-sm) 0;">
+          <span class="section-title">Anomaly Event Log</span>
+          <span class="section-badge">LIVE</span>
+        </div>
+        <div class="log-list" id="log-list">
+          <!-- Log entries will be dynamically added here -->
+        </div>
+      </section>
+    </aside>
+
+    <!-- ===== Control Bar ===== -->
+    <footer class="control-bar" id="control-bar">
+      
+      <!-- Playback -->
+      <div class="control-group">
+        <span class="control-label">Playback</span>
+        <button class="btn-control active" id="btn-play" title="Play" aria-label="Play simulation">▶</button>
+        <button class="btn-control" id="btn-pause" title="Pause" aria-label="Pause simulation">⏸</button>
+        <button class="btn-control" id="btn-reset" title="Reset" aria-label="Reset simulation">↺</button>
+      </div>
+
+      <div class="control-divider"></div>
+
+      <!-- Speed -->
+      <div class="control-group">
+        <span class="control-label">Speed</span>
+        <div class="slider-container">
+          <input type="range" id="sim-speed" min="0.5" max="5" step="0.5" value="1" 
+                 aria-label="Simulation speed">
+          <span class="slider-value" id="sim-speed-value">1.0x</span>
+        </div>
+      </div>
+
+      <div class="control-divider"></div>
+
+      <!-- Attack Toggles -->
+      <div class="control-group">
+        <span class="control-label">Inject Attacks</span>
+        <div class="attack-toggles">
+          <button class="btn-attack" id="btn-replay" title="Toggle replay attack" aria-label="Toggle replay attack">
+            <span class="attack-icon">🔁</span> Replay
+          </button>
+          <button class="btn-attack" id="btn-spoofing" title="Toggle spoofing attack" aria-label="Toggle spoofing attack">
+            <span class="attack-icon">👻</span> Spoof
+          </button>
+          <button class="btn-attack" id="btn-dos" title="Toggle DoS attack" aria-label="Toggle denial of service attack">
+            <span class="attack-icon">💥</span> DoS
+          </button>
+          <button class="btn-attack" id="btn-tamper" title="Toggle tamper attack" aria-label="Toggle message tampering attack">
+            <span class="attack-icon">✏️</span> Tamper
+          </button>
+        </div>
+      </div>
+
+      <div class="control-divider"></div>
+
+      <!-- Sensitivity -->
+      <div class="control-group">
+        <span class="control-label">Sensitivity</span>
+        <div class="slider-container">
+          <input type="range" id="sensitivity" min="0.3" max="1" step="0.05" value="0.7"
+                 aria-label="Detection sensitivity">
+          <span class="slider-value" id="sensitivity-value">70%</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
